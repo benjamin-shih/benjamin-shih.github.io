@@ -74,7 +74,7 @@ if (existsSync(researchPage)) {
     'class="research-entry"',
     'class="entry-links"',
     "How Do Language Models Choose Between Context and Memory?",
-    "Do Models Read What They Write? Causal Registers in Scratchpad Reasoning",
+    "When Does Activation Steering Change What a Model Computes From?",
     "Transformers as Neural Operators for Solutions of Differential Equations with Finite Regularity",
     "NeurIPS Workshop on Interpretability as a Science: Toward Rigorous Foundations for Understanding LLMs",
     "NeurIPS Workshop on Interpreting Agent Behavior",
@@ -88,6 +88,7 @@ if (existsSync(researchPage)) {
   const staleResearchMarkup = [
     "Under review",
     "arXiv preprint",
+    "Do Models Read What They Write? Causal Registers in Scratchpad Reasoning",
     "Oral presentation",
     "(oral)",
     "(IAB)",

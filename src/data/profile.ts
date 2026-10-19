@@ -57,8 +57,7 @@ export const publications = [
     ],
   },
   {
-    title:
-      "Do Models Read What They Write? Causal Registers in Scratchpad Reasoning",
+    title: "When Does Activation Steering Change What a Model Computes From?",
     authors: "B. Shih, J. Winnicki, and E. Darve",
     venue: "NeurIPS Workshop on Interpreting Agent Behavior",
     note: "(Oral)",
