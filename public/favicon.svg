@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BS monogram">
-  <rect width="64" height="64" rx="10" fill="#17130f"/>
-  <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Garamond, 'Iowan Old Style', Georgia, serif" font-size="28" font-weight="500" fill="#fbfbf8">BS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Swallow">
+  <rect width="64" height="64" rx="13" fill="#faf6ed"/>
+  <g transform="translate(64 0) scale(-1 1)">
+    <path fill="#253a69" d="M44 30Q43 17 16 4C20 15 25 23 33 30Z"/>
+    <path fill="#566fa0" d="M41 29Q37 20 21 12Q29 26 36 30Z"/>
+    <path fill="#172b50" d="M3 52Q18 44 27 37L37 27L44 26Q50 18 57 24L63 25L57 28C54 35 49 40 35 42L10 61Q14 54 24 45Z"/>
+    <path fill="#df9262" d="M26 43L39 30L54 27C50 38 42 40 34 41Z"/>
+    <path fill="#ab362c" d="M44 30L57 25Q55 32 49 35Z"/>
+    <path fill="#365189" d="M43 31C30 25 15 29 3 22Q14 38 34 39Z"/>
+    <path fill="#192e57" d="M3 22C19 28 29 24 43 31C31 29 16 34 3 22Z"/>
+    <path fill="#7d93b8" d="M14 32L37 32L30 37Q22 37 14 32Z"/>
+    <path fill="#ffe3af" d="M30 42L43 31L49 35Q45 40 30 42Z"/>
+    <circle fill="#fff5d9" cx="53.5" cy="24.5" r="1.15"/>
+  </g>
 </svg>

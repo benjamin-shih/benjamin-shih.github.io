@@ -2,7 +2,7 @@ export const profile = {
   name: "Benjamin Shih",
   shortName: "Ben Shih",
   authorName: "B. Shih",
-  email: "benjamin.shih@stanford.edu",
+  email: "benjamin [dot] shih [at] stanford [dot] edu",
   description:
     "Benjamin Shih is a Stanford ICME graduate student working on mechanistic interpretability, theoretical machine learning, and scientific machine learning.",
   summary:
@@ -13,7 +13,6 @@ export const profile = {
     "Theoretical ML",
   ],
   links: [
-    { label: "Email", href: "mailto:benjamin.shih@stanford.edu" },
     { label: "ICME Profile", href: "https://icme.stanford.edu/people/benjamin-shih" },
     {
       label: "Google Scholar",
@@ -30,15 +29,16 @@ export const profile = {
 
 export const education = [
   {
-    institution: "Stanford University, Institute for Computational and Mathematical Engineering",
+    institution: "Stanford University",
+    institute: "Institute for Computational and Mathematical Engineering",
     degree: "M.S. in Computational Mathematics",
-    period: "2024-2026",
+    period: "2024–2026",
   },
   {
     institution: "Brown University",
     degree:
       "Sc.B. with Honors in Applied Mathematics–Computer Science; A.B. in Mathematics",
-    period: "2020-2024",
+    period: "2020–2024",
   },
 ];
 
@@ -48,6 +48,7 @@ export const publications = [
     authors: "B. Shih, J. Winnicki, and A. Cao",
     venue:
       "NeurIPS Workshop on Interpretability as a Science: Toward Rigorous Foundations for Understanding LLMs",
+    shortVenue: "NeurIPS Workshop on Interpretability as a Science",
     note: "",
     detail: "",
     year: "2026",
@@ -60,7 +61,7 @@ export const publications = [
     title: "When Does Activation Steering Change What a Model Computes From?",
     authors: "B. Shih, J. Winnicki, and E. Darve",
     venue: "NeurIPS Workshop on Interpreting Agent Behavior",
-    note: "(Oral)",
+    note: "Oral",
     detail: "",
     year: "2026",
     links: [
@@ -183,7 +184,7 @@ export const experience = [
 
 export const teaching = [
   {
-    period: "Spring 2022 and Spring 2023",
+    period: "Spring 2022 & 2023",
     course: "CSCI1951A: Data Science",
     institution: "Brown University",
     href: "https://csci1951a-spring-2022.github.io/",
@@ -197,6 +198,6 @@ export const teaching = [
 ];
 
 export const outside = [
-  "Fenced for the Taiwanese national team since 2017, competed for Brown and Stanford, and served as captain of the Stanford team.",
+  "Fenced for the Taiwanese national team since 2017, competed on the varsity fencing teams at Brown and Stanford, and served as captain of the Stanford team.",
   "Served as President of the Brown Poker Club during the 2023–24 academic year.",
 ];

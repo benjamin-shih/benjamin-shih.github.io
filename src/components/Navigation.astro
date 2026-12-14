@@ -1,0 +1,9 @@
+---
+import { profile } from "../data/profile";
+const { back = false } = Astro.props;
+const profiles = profile.links.filter(({ label }) => ["Google Scholar", "GitHub", "LinkedIn"].includes(label));
+---
+<nav class:list={["top", { back }]} aria-label="Main navigation">
+  <a class="more" href={back ? "/" : "/background/"}>{back ? "Home" : "Background"}</a>
+  {profiles.map(({ label, href }) => <a href={href}>{label}</a>)}
+</nav>

@@ -1,81 +1,49 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AuthorList from "../components/AuthorList.astro";
-import { experience, profile, publications } from "../data/profile";
+import Navigation from "../components/Navigation.astro";
+import Bio from "../components/Bio.astro";
+import { profile, publications, thesis } from "../data/profile";
 
-const nextRole = experience[0];
-const profileLinks = profile.links.filter((link) => !["Email", "LinkedIn"].includes(link.label));
+const works = [...publications, thesis];
 ---
-
-<BaseLayout title="Benjamin Shih" description={profile.description}>
-  <div class="home-layout">
-    <div class="home-main">
-      <section class="intro">
-        <h1>Benjamin Shih</h1>
-        <p class="lede">
-          I am a graduate student at the Stanford Institute for Computational and Mathematical Engineering. My current research is in mechanistic interpretability, reverse-engineering the internal computations of neural networks to understand how they represent information and produce their behavior. In {nextRole.period}, I will join <a href={nextRole.href}>{nextRole.organization}</a> as a Quantitative Researcher in {nextRole.detail}.
-        </p>
-        <p>
-          Previously, I received an Sc.B. with Honors in Applied Mathematics–Computer Science and an A.B. in Mathematics from Brown University.
-        </p>
-      </section>
-
-      <section>
-        <h2>Research interests</h2>
-        <ul class="interest-tabs" aria-label="Research interests">
-          {profile.interests.map((interest) => <li>{interest}</li>)}
-        </ul>
-      </section>
-
-      <section class="selected-research">
-        <h2>Selected research</h2>
-        {publications.map((paper) => (
-          <article class="publication">
-            <p class="publication-title">{paper.title}</p>
-            <p><AuthorList authors={paper.authors} /></p>
-            <p class="publication-meta">
-              <em>{paper.venue}</em>{paper.note && ` ${paper.note}`}{paper.detail && `, ${paper.detail}`}, {paper.year}.
-            </p>
-            <p class="inline-links">
-              {paper.links.map((link, index) => (
-                <>
-                  <a href={link.href}>{link.label}</a>{index < paper.links.length - 1 && <span> / </span>}
-                </>
-              ))}
-            </p>
-          </article>
-        ))}
-      </section>
-
-      <section>
-        <h2>Research overview</h2>
-        <p>
-          At Stanford, I work in the DASH Lab with Eric Darve on mechanistic interpretability, across several projects on how neural networks compute internally. Previously at Brown, I worked in the CRUNCH group with Zhongqiang Zhang and George Em Karniadakis on neural operators for differential equations.
-        </p>
-      </section>
-
-      <section>
-        <h2>CV</h2>
-        <p>
-          Complete CV available upon request. Please contact me at <a href={`mailto:${profile.email}`}>{profile.email}</a>.
-        </p>
-      </section>
+<BaseLayout>
+  <a class="skip" href="#research">Skip to research</a>
+  <header>
+    <div class="intro">
+      <div class="identity">
+        <h1>{profile.name}</h1>
+        <span class="email">{profile.email}</span>
+      </div>
+      <img class="portrait" src="/assets/ben.webp" alt="Benjamin Shih under cherry blossoms" />
+      <Bio />
+      <Navigation />
     </div>
-
-    <aside class="profile-rail" aria-label="Profile details">
-      <img src="/assets/profile-photo.jpg" alt="Benjamin Shih" class="profile-photo" loading="eager" />
-
-      <div class="rail-section">
-        <h2>Contact</h2>
-        <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+    <div class="branch" aria-hidden="true">
+      <img src="/assets/wisteria.webp" width="1030" height="515" alt="" />
+    </div>
+  </header>
+  <div class="paper-frame">
+    <main id="research">
+      <div class="head"><h2>Research</h2></div>
+      <div class="works">
+        {works.map((paper, i) => {
+          const links = paper === thesis ? paper.links : paper.links.filter(link => link.label === "arXiv");
+          const venue = ("shortVenue" in paper && paper.shortVenue) || paper.venue;
+          const note = "note" in paper && paper.note;
+          return (
+            <article>
+              {i === 1 && <img class="margin-art cherry" aria-hidden="true" alt="" src="/assets/spring.webp" />}
+              {i === 2 && <img class="margin-art flight" aria-hidden="true" alt="" src="/assets/swallows.webp" />}
+              <h3><a href={links[0].href}>{paper.title.split(/(Non-Markovian)/).map(part => part === "Non-Markovian" ? <span class="term">{part}</span> : part)}</a></h3>
+              <p class="authors"><AuthorList authors={paper.authors} /></p>
+              <p class="venue" title={paper.venue}>
+                {note && <><strong>{note}</strong>{" "}</>}{venue}<span class="date">, {paper.year}</span>&nbsp;<span class="refs">{links.map((link, j) => <>{j > 0 && " "}<a href={link.href}>{link.label}</a></>)}</span>
+              </p>
+            </article>
+          );
+        })}
       </div>
-
-      <div class="rail-section">
-        <h2>Links</h2>
-        <ul class="plain-link-list">
-          {profileLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-        </ul>
-      </div>
-    </aside>
+    </main>
   </div>
 </BaseLayout>

@@ -1,0 +1,14 @@
+---
+import Brown from "./Brown.astro";
+const { background = false } = Astro.props;
+const darve = "https://profiles.stanford.edu/eric-darve";
+const dash = "https://ericdarve.github.io/dash_lab_website/";
+---
+{background ? (
+  <p>I am fortunate to be advised by <a href={darve}>Eric Darve</a> in the <a href={dash}>DASH Lab</a> at Stanford. <Brown /></p>
+) : (
+  <div class="bio">
+    <p>I am a graduate student at the Stanford Institute for Computational and Mathematical Engineering (ICME), where I am fortunate to be advised by <a href={darve}>Eric Darve</a> in the <a href={dash}>DASH Lab</a>. I work on mechanistic interpretability.</p>
+    <p><Brown /></p>
+  </div>
+)}
