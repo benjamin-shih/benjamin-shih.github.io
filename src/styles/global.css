@@ -53,6 +53,9 @@ ul {
   margin: 0;
 }
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   background: var(--page);
   color: var(--ink);
   font: 400 1.0625rem/1.55 var(--sans);
@@ -289,14 +292,19 @@ h3 a:hover {
   transform: translateY(-55%) scaleX(-1) rotate(4deg);
 }
 .closing {
-  width: min(82%, 27.1875rem);
-  margin: 1.125rem auto 0;
+  /* Grow beyond the laptop layout, up to the landscape's native width. */
+  width: min(82%, max(435px, 50vw - 285px), 41rem, 1100px);
+  margin: auto auto 0;
+  padding-top: 1.125rem;
   pointer-events: none;
 }
 .closing img {
   display: block;
   width: 100%;
   height: auto;
+  /* Trim transparent space above and below the hills on wider screens. */
+  max-height: 9.5rem;
+  object-fit: cover;
 }
 @media (max-width: 1150px) {
   :root {
@@ -425,7 +433,7 @@ h3 a:hover {
     margin-left: 0.16em;
   }
   .closing {
-    margin-top: 23px;
+    padding-top: 23px;
   }
 }
 @media (max-width: 370px) {
